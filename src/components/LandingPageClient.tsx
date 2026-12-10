@@ -193,7 +193,7 @@ export function LandingPageClient() {
             >
               VIEW EDIT
               <span className="block w-full h-[6px] -mt-0.5 text-[#0A0A0A]">
-                <DoodleUnderline onScroll={false} className="w-full h-full" />
+                <DoodleUnderline onScroll={false} delay={0.58} className="w-full h-full" />
               </span>
             </Link>
           </motion.div>

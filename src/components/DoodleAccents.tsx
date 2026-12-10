@@ -42,9 +42,11 @@ export function DoodleCircleMark({
 export function DoodleUnderline({
   className = "",
   onScroll = true,
+  delay = 0,
 }: {
   className?: string;
   onScroll?: boolean;
+  delay?: number;
 }) {
   return (
     <svg
@@ -68,7 +70,7 @@ export function DoodleUnderline({
           : {
               animate: { pathLength: 1, opacity: 0.85 },
             })}
-        transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
       />
     </svg>
   );

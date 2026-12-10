@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { X, Minus, Plus, ArrowRight, Search, Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useStore } from "@/context/StoreContext";
@@ -26,6 +26,26 @@ export function StoreDrawers() {
   } = useStore();
 
   const [query, setQuery] = useState("");
+  const anyOpen = cartOpen || wishlistOpen || searchOpen;
+
+  useEffect(() => {
+    if (!anyOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setCartOpen(false);
+        setWishlistOpen(false);
+        setSearchOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [anyOpen, setCartOpen, setWishlistOpen, setSearchOpen]);
+
   const wishProducts = PRODUCTS.filter((p) => wishlist.includes(p.id));
   const searchResults = query.trim()
     ? PRODUCTS.filter(

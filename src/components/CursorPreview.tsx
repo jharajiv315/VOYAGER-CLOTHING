@@ -10,6 +10,7 @@ import {
   useCallback,
 } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import {
   AnimatePresence,
   motion,
@@ -35,6 +36,7 @@ const CursorPreviewContext = createContext<CursorPreviewContextValue | null>(
 );
 
 export function CursorPreviewProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [preview, setPreview] = useState<PreviewPayload | null>(null);
   const [isTouch, setIsTouch] = useState(false);
 
@@ -48,6 +50,10 @@ export function CursorPreviewProvider({ children }: { children: ReactNode }) {
   const rotate = useSpring(rawRotate, { stiffness: 220, damping: 24 });
 
   useEffect(() => {
+    setPreview(null);
+  }, [pathname]);
+
+  useEffect(() => {
     if (typeof window !== "undefined") {
       setIsTouch(window.matchMedia("(pointer: coarse)").matches);
     }
@@ -55,6 +61,12 @@ export function CursorPreviewProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (isTouch) return;
+
+    const handleBlurOrEsc = (e: KeyboardEvent | FocusEvent) => {
+      if (e.type === "blur" || (e as KeyboardEvent).key === "Escape") {
+        setPreview(null);
+      }
+    };
 
     const handleMove = (e: PointerEvent) => {
       const cardW = 216;
@@ -86,7 +98,13 @@ export function CursorPreviewProvider({ children }: { children: ReactNode }) {
     };
 
     window.addEventListener("pointermove", handleMove, { passive: true });
-    return () => window.removeEventListener("pointermove", handleMove);
+    window.addEventListener("blur", handleBlurOrEsc);
+    window.addEventListener("keydown", handleBlurOrEsc);
+    return () => {
+      window.removeEventListener("pointermove", handleMove);
+      window.removeEventListener("blur", handleBlurOrEsc);
+      window.removeEventListener("keydown", handleBlurOrEsc);
+    };
   }, [isTouch, rawX, rawY, rawRotate]);
 
   const showPreview = useCallback((payload: PreviewPayload) => {

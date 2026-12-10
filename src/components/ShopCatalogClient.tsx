@@ -181,9 +181,9 @@ export function ShopCatalogClient({
           </div>
         ) : (
           <StaggerContainer
-            key={`${activeCategory}-${sizeFilter}-${sortBy}`}
+            key={activeCategory}
             immediate
-            stagger={0.07}
+            stagger={0.06}
             className="grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-10"
           >
             {items.map((product) => (

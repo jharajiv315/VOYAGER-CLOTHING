@@ -5,8 +5,11 @@ import {
   useContext,
   useState,
   useEffect,
+  useCallback,
+  useMemo,
   ReactNode,
 } from "react";
+import { MotionConfig } from "framer-motion";
 import { Product } from "@/data/catalog";
 
 export interface CartItem {
@@ -66,87 +69,117 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     }
   }, [cart, wishlist, hydrated]);
 
-  const addToCart = (product: Product, size: string, quantity = 1) => {
-    setCart((prev) => {
-      const idx = prev.findIndex(
-        (item) => item.product.id === product.id && item.size === size
-      );
-      if (idx > -1) {
-        const updated = [...prev];
-        updated[idx] = {
-          ...updated[idx],
-          quantity: updated[idx].quantity + quantity,
-        };
-        return updated;
-      }
-      return [...prev, { product, size, quantity }];
-    });
-    setCartOpen(true);
-  };
+  const addToCart = useCallback(
+    (product: Product, size: string, quantity = 1) => {
+      setCart((prev) => {
+        const idx = prev.findIndex(
+          (item) => item.product.id === product.id && item.size === size
+        );
+        if (idx > -1) {
+          const updated = [...prev];
+          updated[idx] = {
+            ...updated[idx],
+            quantity: updated[idx].quantity + quantity,
+          };
+          return updated;
+        }
+        return [...prev, { product, size, quantity }];
+      });
+      setCartOpen(true);
+    },
+    []
+  );
 
-  const removeFromCart = (productId: string, size: string) => {
+  const removeFromCart = useCallback((productId: string, size: string) => {
     setCart((prev) =>
       prev.filter(
         (item) => !(item.product.id === productId && item.size === size)
       )
     );
-  };
+  }, []);
 
-  const updateQuantity = (productId: string, size: string, delta: number) => {
-    setCart((prev) =>
-      prev
-        .map((item) => {
-          if (item.product.id === productId && item.size === size) {
-            const nextQty = item.quantity + delta;
-            return nextQty > 0 ? { ...item, quantity: nextQty } : null;
-          }
-          return item;
-        })
-        .filter(Boolean) as CartItem[]
-    );
-  };
+  const updateQuantity = useCallback(
+    (productId: string, size: string, delta: number) => {
+      setCart((prev) =>
+        prev
+          .map((item) => {
+            if (item.product.id === productId && item.size === size) {
+              const nextQty = item.quantity + delta;
+              return nextQty > 0 ? { ...item, quantity: nextQty } : null;
+            }
+            return item;
+          })
+          .filter(Boolean) as CartItem[]
+      );
+    },
+    []
+  );
 
-  const clearCart = () => setCart([]);
+  const clearCart = useCallback(() => setCart([]), []);
 
-  const toggleWishlist = (productId: string) => {
+  const toggleWishlist = useCallback((productId: string) => {
     setWishlist((prev) =>
       prev.includes(productId)
         ? prev.filter((id) => id !== productId)
         : [...prev, productId]
     );
-  };
+  }, []);
 
-  const isWishlisted = (productId: string) => wishlist.includes(productId);
+  const isWishlisted = useCallback(
+    (productId: string) => wishlist.includes(productId),
+    [wishlist]
+  );
 
-  const cartCount = cart.reduce((acc, item) => acc + item.quantity, 0);
-  const cartSubtotal = cart.reduce(
-    (acc, item) => acc + item.product.price * item.quantity,
-    0
+  const cartCount = useMemo(
+    () => cart.reduce((acc, item) => acc + item.quantity, 0),
+    [cart]
+  );
+
+  const cartSubtotal = useMemo(
+    () => cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0),
+    [cart]
+  );
+
+  const value = useMemo(
+    () => ({
+      cart,
+      wishlist,
+      cartOpen,
+      wishlistOpen,
+      searchOpen,
+      setCartOpen,
+      setWishlistOpen,
+      setSearchOpen,
+      addToCart,
+      removeFromCart,
+      updateQuantity,
+      clearCart,
+      toggleWishlist,
+      isWishlisted,
+      cartCount,
+      cartSubtotal,
+    }),
+    [
+      cart,
+      wishlist,
+      cartOpen,
+      wishlistOpen,
+      searchOpen,
+      addToCart,
+      removeFromCart,
+      updateQuantity,
+      clearCart,
+      toggleWishlist,
+      isWishlisted,
+      cartCount,
+      cartSubtotal,
+    ]
   );
 
   return (
-    <StoreContext.Provider
-      value={{
-        cart,
-        wishlist,
-        cartOpen,
-        wishlistOpen,
-        searchOpen,
-        setCartOpen,
-        setWishlistOpen,
-        setSearchOpen,
-        addToCart,
-        removeFromCart,
-        updateQuantity,
-        clearCart,
-        toggleWishlist,
-        isWishlisted,
-        cartCount,
-        cartSubtotal,
-      }}
-    >
-      {children}
-    </StoreContext.Provider>
+    <MotionConfig reducedMotion="user">
+      <StoreContext.Provider value={value}>{children}</StoreContext.Provider>
+    </MotionConfig>
   );
 }
 

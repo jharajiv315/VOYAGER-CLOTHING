@@ -25,7 +25,13 @@
     color: var(--voyager-ink);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid #0a0a0a;
+    outline-offset: 2px;
   }
 
   ::selection {

@@ -194,36 +194,3 @@ export function ParallaxLayer({
     </div>
   );
 }
-
-/**
- * Kinetic horizontal ribbon marquee using CSS animation + pause on hover.
- */
-export function KineticTicker({
-  items,
-  className = "",
-}: {
-  items: string[];
-  className?: string;
-}) {
-  const repeated = [...items, ...items, ...items, ...items];
-  return (
-    <div className={`overflow-hidden whitespace-nowrap select-none ${className}`}>
-      <motion.div
-        className="inline-flex items-center gap-8"
-        animate={{ x: ["0%", "-50%"] }}
-        transition={{
-          repeat: Infinity,
-          ease: "linear",
-          duration: 28,
-        }}
-      >
-        {repeated.map((item, idx) => (
-          <span key={idx} className="inline-flex items-center gap-8">
-            <span>{item}</span>
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-current opacity-50" />
-          </span>
-        ))}
-      </motion.div>
-    </div>
-  );
-}

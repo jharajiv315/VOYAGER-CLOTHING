@@ -9,6 +9,7 @@ import { VoyagerMark } from "./VoyagerMark";
 import { useStore } from "@/context/StoreContext";
 
 const NAV_LINKS = [
+  { label: "HOME", href: "/" },
   { label: "MEN", href: "/shop/men" },
   { label: "WOMEN", href: "/shop/women" },
   { label: "OUTERWEAR", href: "/shop/outerwear" },
@@ -16,6 +17,7 @@ const NAV_LINKS = [
 ];
 
 const MOBILE_ALL_LINKS = [
+  { label: "HOME", href: "/" },
   { label: "SHOP ALL", href: "/shop" },
   { label: "MEN", href: "/shop/men" },
   { label: "WOMEN", href: "/shop/women" },
@@ -53,25 +55,25 @@ export function Navbar() {
       <div
         className={`w-full transition-all duration-300 ${
           scrolled
-            ? "bg-[#EBEAE8]/92 backdrop-blur-md border-b border-black/10"
+            ? "bg-[#EBEAE8]/94 backdrop-blur-md border-b border-black/10 shadow-[0_6px_24px_-16px_rgba(10,10,10,0.12)]"
             : "bg-[#EBEAE8]/85 backdrop-blur-sm border-b border-transparent"
         }`}
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-14 sm:h-16 grid grid-cols-3 items-center">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-14 sm:h-16 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
           {/* Left Navigation (Desktop) / Hamburger (Mobile) */}
-          <div className="flex items-center">
+          <div className="flex items-center min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-1.5 -ml-1.5 text-neutral-900 hover:opacity-70 transition-opacity"
+              className="lg:hidden p-1.5 -ml-1.5 rounded-md text-neutral-900 hover:bg-black/[0.05] transition-colors cursor-pointer"
             >
               <Menu className="w-5 h-5" strokeWidth={1.5} />
             </button>
 
             <nav
               aria-label="Primary navigation"
-              className="hidden lg:flex items-center gap-6 xl:gap-7"
+              className="hidden lg:flex items-center gap-3.5 xl:gap-5 whitespace-nowrap"
             >
               {NAV_LINKS.map((link) => {
                 const active = pathname === link.href;
@@ -79,15 +81,16 @@ export function Navbar() {
                   <Link
                     key={link.href}
                     href={link.href}
-                    className={`relative text-[11px] font-medium tracking-[0.16em] uppercase transition-opacity hover:opacity-65 py-1 ${
-                      active ? "text-black" : "text-neutral-800"
+                    className={`relative text-[11px] font-medium tracking-[0.15em] uppercase px-2 py-1 rounded-md transition-all duration-300 hover:bg-black/[0.04] ${
+                      active ? "text-black" : "text-neutral-700 hover:text-black"
                     }`}
                   >
                     {link.label}
                     {active && (
                       <motion.span
                         layoutId="nav-active-line"
-                        className="absolute left-0 right-0 bottom-0 h-[1.5px] bg-black"
+                        transition={{ type: "spring", stiffness: 380, damping: 32 }}
+                        className="absolute left-2 right-2 bottom-0 h-[1.5px] bg-black"
                       />
                     )}
                   </Link>
