@@ -14,6 +14,7 @@ export interface ProductColorVariant {
   family: "earth" | "green" | "blue" | "jewel" | "pastel" | "neutral";
   image: string; // Full studio garment view
   swatchImage: string; // Rectangular swatch preview
+  wornImage?: string; // Product-focused on-model portrait in this colorway
   detailShots: [string, string, string]; // 3 distinct tailoring & fabric macro views
 }
 
@@ -27,6 +28,7 @@ export interface Product {
   gender: ("men" | "women")[];
   image: string; // Default studio garment preview (zero Landing Page models)
   detailImage: string; // Macro tailoring cross-fade preview on card hover
+  wornImage?: string; // Default product-focused on-model portrait
   color: string;
   variants: ProductColorVariant[];
   fabric: string;
@@ -59,7 +61,8 @@ function buildVariant(
   name: string,
   slug: string,
   hex: string,
-  family: Family
+  family: Family,
+  wornImage?: string
 ): ProductColorVariant {
   const stem = `${prefix}-${slug}`;
   return {
@@ -69,6 +72,7 @@ function buildVariant(
     family,
     image: `/images/products/variants/${stem}.png`,
     swatchImage: `/images/products/details/${stem}-d1.png`,
+    ...(wornImage ? { wornImage } : {}),
     detailShots: [
       `/images/products/details/${stem}-d1.png`,
       `/images/products/details/${stem}-d2.png`,
@@ -97,28 +101,28 @@ const KNIT_POLO_VARIANTS = [
 
 const BOX_OVERSHIRT_VARIANTS = [
   buildVariant("box-overshirt", "POWDER CHAMBRAY", "powder-chambray", "#8EA5B8", "pastel"),
-  buildVariant("box-overshirt", "WARM CAMEL", "warm-camel", "#A5835F", "earth"),
+  buildVariant("box-overshirt", "WARM CAMEL", "warm-camel", "#A5835F", "earth", "/images/products/worn/camel-coat-men.png"),
   buildVariant("box-overshirt", "OXBLOOD", "oxblood", "#592A2E", "jewel"),
   buildVariant("box-overshirt", "CHARCOAL", "charcoal", "#32302D", "neutral"),
 ];
 
 const LAYER_KNIT_VARIANTS = [
-  buildVariant("layer-knit", "BURNT TERRACOTTA", "burnt-terracotta", "#8D482E", "earth"),
+  buildVariant("layer-knit", "BURNT TERRACOTTA", "burnt-terracotta", "#8D482E", "earth", "/images/products/worn/men-merino-crew-terracotta.png"),
   buildVariant("layer-knit", "SAGE MIST", "sage-mist", "#879A8B", "green"),
   buildVariant("layer-knit", "OXBLOOD PLUM", "oxblood-plum", "#4E2A33", "jewel"),
   buildVariant("layer-knit", "WARM IVORY", "warm-ivory", "#E8E2D5", "neutral"),
 ];
 
 const PARKA_VARIANTS = [
-  buildVariant("storm-parka", "DEEP PINE", "deep-pine", "#233B31", "green"),
-  buildVariant("storm-parka", "SLATE STEEL", "slate-steel", "#485D6E", "blue"),
-  buildVariant("storm-parka", "WARM SAND", "warm-sand", "#BCA98D", "earth"),
-  buildVariant("storm-parka", "CARBON UMBER", "carbon-umber", "#302D2A", "neutral"),
+  buildVariant("storm-parka", "DEEP PINE", "deep-pine", "#233B31", "green", "/images/products/gallery/storm-parka-deep-pine-m2.png"),
+  buildVariant("storm-parka", "SLATE STEEL", "slate-steel", "#485D6E", "blue", "/images/products/gallery/storm-parka-slate-steel-m2.png"),
+  buildVariant("storm-parka", "WARM SAND", "warm-sand", "#BCA98D", "earth", "/images/products/gallery/storm-parka-warm-sand-m2.png"),
+  buildVariant("storm-parka", "CARBON UMBER", "carbon-umber", "#302D2A", "neutral", "/images/products/gallery/storm-parka-carbon-umber-m2.png"),
 ];
 
 const TRENCH_VARIANTS = [
-  buildVariant("trench-01", "MOSS OLIVE", "moss-olive", "#4A583E", "green"),
-  buildVariant("trench-01", "WARM CAMEL", "warm-camel", "#A88864", "earth"),
+  buildVariant("trench-01", "MOSS OLIVE", "moss-olive", "#4A583E", "green", "/images/products/worn/trench-moss-olive.png"),
+  buildVariant("trench-01", "WARM CAMEL", "warm-camel", "#A88864", "earth", "/images/products/worn/camel-coat-men.png"),
   buildVariant("trench-01", "MIDNIGHT INDIGO", "midnight-indigo", "#222E40", "blue"),
   buildVariant("trench-01", "ESPRESSO CHARCOAL", "espresso-charcoal", "#2B2825", "neutral"),
 ];
@@ -131,10 +135,10 @@ const BLAZER_VARIANTS = [
 ];
 
 const TROUSER_VARIANTS = [
-  buildVariant("wide-trouser", "MIDNIGHT NAVY", "midnight-navy", "#1F2A3A", "blue"),
-  buildVariant("wide-trouser", "OATMEAL ECRU", "oatmeal-ecru", "#E4DEC9", "pastel"),
-  buildVariant("wide-trouser", "TAUPE STONE", "taupe-stone", "#8F8578", "earth"),
-  buildVariant("wide-trouser", "WARM CHARCOAL", "warm-charcoal", "#2E2C29", "neutral"),
+  buildVariant("wide-trouser", "MIDNIGHT NAVY", "midnight-navy", "#1F2A3A", "blue", "/images/products/gallery/wide-trouser-midnight-navy-m1.png"),
+  buildVariant("wide-trouser", "OATMEAL ECRU", "oatmeal-ecru", "#E4DEC9", "pastel", "/images/products/gallery/wide-trouser-oatmeal-ecru-m1.png"),
+  buildVariant("wide-trouser", "TAUPE STONE", "taupe-stone", "#8F8578", "earth", "/images/products/gallery/wide-trouser-taupe-stone-m1.png"),
+  buildVariant("wide-trouser", "WARM CHARCOAL", "warm-charcoal", "#2E2C29", "neutral", "/images/products/gallery/wide-trouser-warm-charcoal-m1.png"),
 ];
 
 const CARGO_VARIANTS = [
@@ -153,7 +157,7 @@ const FIELD_BAG_VARIANTS = [
 
 const SILK_BLOUSE_VARIANTS = [
   buildVariant("women-silk-blouse", "POWDER SKY", "powder-sky", "#AFC2D2", "pastel"),
-  buildVariant("women-silk-blouse", "CHAMPAGNE ECRU", "champagne-ecru", "#EAE1CF", "neutral"),
+  buildVariant("women-silk-blouse", "CHAMPAGNE ECRU", "champagne-ecru", "#EAE1CF", "neutral", "/images/products/worn/women-champagne-blouse.png"),
   buildVariant("women-silk-blouse", "MUTED BLUSH", "muted-blush", "#D6B7B3", "pastel"),
   buildVariant("women-silk-blouse", "MIDNIGHT INDIGO", "midnight-indigo", "#232F42", "blue"),
 ];
@@ -166,17 +170,17 @@ const CARDIGAN_VARIANTS = [
 ];
 
 const DRAPED_COAT_VARIANTS = [
-  buildVariant("women-draped-coat", "WARM CAMEL", "warm-camel", "#AE8961", "earth"),
+  buildVariant("women-draped-coat", "WARM CAMEL", "warm-camel", "#AE8961", "earth", "/images/products/worn/women-camel-coat.png"),
   buildVariant("women-draped-coat", "DUSTY ROSEWOOD", "dusty-rosewood", "#93666A", "jewel"),
   buildVariant("women-draped-coat", "ESPRESSO BARK", "espresso-bark", "#3D3028", "earth"),
   buildVariant("women-draped-coat", "DEEP PINE", "deep-pine", "#253D32", "green"),
 ];
 
 const PLEATED_SKIRT_VARIANTS = [
-  buildVariant("women-pleated-skirt", "OXBLOOD", "oxblood", "#592A2E", "jewel"),
-  buildVariant("women-pleated-skirt", "MIDNIGHT NAVY", "midnight-navy", "#1F2A3A", "blue"),
-  buildVariant("women-pleated-skirt", "MOSS OLIVE", "moss-olive", "#4A583E", "green"),
-  buildVariant("women-pleated-skirt", "OATMEAL STONE", "oatmeal-stone", "#D8D0C2", "neutral"),
+  buildVariant("women-pleated-skirt", "OXBLOOD", "oxblood", "#592A2E", "jewel", "/images/products/gallery/knife-pleat-skirt-oxblood-m1.png"),
+  buildVariant("women-pleated-skirt", "MIDNIGHT NAVY", "midnight-navy", "#1F2A3A", "blue", "/images/products/gallery/knife-pleat-skirt-midnight-navy-m1.png"),
+  buildVariant("women-pleated-skirt", "MOSS OLIVE", "moss-olive", "#4A583E", "green", "/images/products/gallery/knife-pleat-skirt-moss-olive-m1.png"),
+  buildVariant("women-pleated-skirt", "OATMEAL STONE", "oatmeal-stone", "#D8D0C2", "neutral", "/images/products/gallery/knife-pleat-skirt-oatmeal-stone-m1.png"),
 ];
 
 const SCULPTED_TOTE_VARIANTS = [
@@ -187,22 +191,24 @@ const SCULPTED_TOTE_VARIANTS = [
 ];
 
 const ATELIER_CAP_VARIANTS = [
-  buildVariant("atelier-cap", "DUSTY ROSEWOOD", "dusty-rosewood", "#93666A", "jewel"),
-  buildVariant("atelier-cap", "DEEP PINE", "deep-pine", "#253D32", "green"),
-  buildVariant("atelier-cap", "MIDNIGHT NAVY", "midnight-navy", "#1F2A3A", "blue"),
-  buildVariant("atelier-cap", "WARM ECRU", "warm-ecru", "#E4DDD0", "neutral"),
+  buildVariant("atelier-cap", "DUSTY ROSEWOOD", "dusty-rosewood", "#93666A", "jewel", "/images/products/worn/atelier-cap-dusty-rosewood.png"),
+  buildVariant("atelier-cap", "DEEP PINE", "deep-pine", "#253D32", "green", "/images/products/worn/atelier-cap-deep-pine.png"),
+  buildVariant("atelier-cap", "MIDNIGHT NAVY", "midnight-navy", "#1F2A3A", "blue", "/images/products/worn/atelier-cap-midnight-navy.png"),
+  buildVariant("atelier-cap", "WARM ECRU", "warm-ecru", "#E4DDD0", "neutral", "/images/products/worn/atelier-cap-warm-ecru.png"),
 ];
 
 function fromVariantSet(
-  config: Omit<Product, "image" | "detailImage" | "color" | "variants"> & {
+  config: Omit<Product, "image" | "detailImage" | "wornImage" | "color" | "variants"> & {
     variants: ProductColorVariant[];
   }
 ): Product {
   const lead = config.variants[0];
+  const anyWorn = lead.wornImage ?? config.variants.find((v) => v.wornImage)?.wornImage;
   return {
     ...config,
     image: lead.image,
     detailImage: lead.detailShots[0],
+    ...(anyWorn ? { wornImage: anyWorn } : {}),
     color: lead.name,
   };
 }

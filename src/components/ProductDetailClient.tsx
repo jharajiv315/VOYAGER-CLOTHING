@@ -25,10 +25,57 @@ export function ProductDetailClient({ product }: { product: Product }) {
   const activeVariant =
     product.variants[selectedVariantIdx] ?? product.variants[0];
 
-  // Exactly 4 structured studio views per colorway:
-  // 0: Full Garment Front | 1: Collar & Construction | 2: Seam & Drape | 3: Weave & Trim Macro
-  const galleryShots = useMemo(
-    () => [
+  // Always 4 structured views per colorway:
+  // If this exact colorway has an on-model focus portrait -> [Model Focus, Studio Garment, Detail 1, Detail 2]
+  // If only another colorway has a silhouette worn fit -> [Studio Garment, Detail 1, Detail 2, On-Model Silhouette Focus]
+  // Otherwise -> [Studio Garment, Collar, Drape, Trim Macro]
+  const galleryShots = useMemo(() => {
+    const exactWorn = activeVariant.wornImage;
+    const fallbackWorn = product.wornImage;
+
+    if (exactWorn) {
+      return [
+        {
+          src: exactWorn,
+          alt: `${product.name} worn in ${activeVariant.name} — fit focus`,
+        },
+        {
+          src: activeVariant.image,
+          alt: `${product.name} in ${activeVariant.name} — full studio silhouette`,
+        },
+        {
+          src: activeVariant.detailShots[0],
+          alt: `${product.name} in ${activeVariant.name} — collar and construction`,
+        },
+        {
+          src: activeVariant.detailShots[1],
+          alt: `${product.name} in ${activeVariant.name} — tailoring and drape`,
+        },
+      ];
+    }
+
+    if (fallbackWorn) {
+      return [
+        {
+          src: activeVariant.image,
+          alt: `${product.name} in ${activeVariant.name} — full studio silhouette`,
+        },
+        {
+          src: activeVariant.detailShots[0],
+          alt: `${product.name} in ${activeVariant.name} — collar and construction`,
+        },
+        {
+          src: activeVariant.detailShots[1],
+          alt: `${product.name} in ${activeVariant.name} — tailoring and drape`,
+        },
+        {
+          src: fallbackWorn,
+          alt: `${product.name} on-model silhouette fit focus`,
+        },
+      ];
+    }
+
+    return [
       {
         src: activeVariant.image,
         alt: `${product.name} in ${activeVariant.name} — full silhouette`,
@@ -45,9 +92,8 @@ export function ProductDetailClient({ product }: { product: Product }) {
         src: activeVariant.detailShots[2],
         alt: `${product.name} in ${activeVariant.name} — fabric and trim finish`,
       },
-    ],
-    [activeVariant, product.name]
-  );
+    ];
+  }, [activeVariant, product.name, product.wornImage]);
 
   const currentShot = galleryShots[activeShotIdx] ?? galleryShots[0];
   const livePrice = getPriceForSize(product.price, selectedSize);
