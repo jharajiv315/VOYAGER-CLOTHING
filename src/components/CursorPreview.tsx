@@ -134,9 +134,9 @@ export function CursorPreviewProvider({ children }: { children: ReactNode }) {
                   duration: 0.24,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="w-[210px] rounded-2xl bg-[#F5F5F3]/95 backdrop-blur-md border border-black/10 p-2.5 shadow-[0_24px_48px_-14px_rgba(10,10,10,0.24)] will-change-transform"
+                className="w-[210px] rounded-2xl bg-[#FAF8F4]/95 backdrop-blur-md border border-[#D7D0C4] p-2.5 shadow-[0_24px_48px_-14px_rgba(31,29,26,0.22)] will-change-transform"
               >
-                <div className="relative aspect-[4/4.2] w-full rounded-xl overflow-hidden bg-[#E1E0DE]">
+                <div className="relative aspect-[4/4.2] w-full rounded-xl overflow-hidden bg-[#E9E4DA]">
                   <Image
                     src={preview.image}
                     alt={preview.title}
@@ -148,18 +148,13 @@ export function CursorPreviewProvider({ children }: { children: ReactNode }) {
                         : "object-cover object-top"
                     }
                   />
-                  {preview.tag && (
-                    <span className="absolute top-2 left-2 rounded-md bg-[#0A0A0A]/85 text-white font-mono-tech text-[9px] tracking-[0.16em] uppercase px-2 py-0.5">
-                      {preview.tag}
-                    </span>
-                  )}
                 </div>
                 <div className="pt-2.5 px-1 pb-0.5 flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-bold tracking-[0.06em] uppercase text-[#0A0A0A] truncate">
+                  <span className="text-[11px] font-bold tracking-[0.06em] uppercase text-[#1F1D1A] truncate">
                     {preview.title}
                   </span>
                   {preview.subtitle && (
-                    <span className="font-mono-tech text-[9px] tracking-[0.12em] text-neutral-500 shrink-0 uppercase">
+                    <span className="font-mono-tech text-[9px] tracking-[0.12em] text-[#666057] shrink-0 uppercase">
                       {preview.subtitle}
                     </span>
                   )}

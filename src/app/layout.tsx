@@ -32,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col bg-[#EBEAE8] text-[#0A0A0A] antialiased">
+      <body className="min-h-screen flex flex-col bg-[#F4F1EA] text-[#1F1D1A] antialiased">
         <StoreProvider>
           <CursorPreviewProvider>
             <Navbar />

@@ -31,26 +31,26 @@ export default function SizeGuidePage() {
   const [unit, setUnit] = useState<"CM" | "IN">("CM");
 
   return (
-    <div className="bg-[#F5F5F3] min-h-screen">
-      <section className="bg-[#EBEAE8] border-b border-black/10 py-14 sm:py-16">
+    <div className="bg-[#FAF8F4] min-h-screen">
+      <section className="bg-[#F4F1EA] border-b border-[#D7D0C4] py-14 sm:py-16">
         <div className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div>
-            <span className="font-mono-tech text-[10px] tracking-[0.22em] uppercase text-neutral-500">
+            <span className="font-mono-tech text-[10px] tracking-[0.22em] uppercase text-[#8A7256]">
               ATELIER FIT SPECIFICATIONS
             </span>
             <KineticHeadline
               as="h1"
               immediate
               lines={["SIZE & PROPORTION GUIDE"]}
-              className="mt-2 font-display font-extrabold text-3xl sm:text-5xl uppercase"
+              className="mt-2 font-display font-extrabold text-3xl sm:text-5xl uppercase text-[#1F1D1A]"
             />
-            <p className="mt-3 text-xs sm:text-sm text-neutral-700 max-w-lg">
+            <p className="mt-3 text-xs sm:text-sm text-[#4B463F] max-w-lg">
               VOYAGER silhouettes are drafted with generous architectural ease. Take
               your true size for our intended drape, or size down one step for a closer fit.
             </p>
           </div>
 
-          <div className="inline-flex rounded-lg overflow-hidden border border-black/15 self-start">
+          <div className="inline-flex rounded-lg overflow-hidden border border-[#D7D0C4] self-start">
             {(["CM", "IN"] as const).map((u) => (
               <button
                 key={u}
@@ -58,8 +58,8 @@ export default function SizeGuidePage() {
                 onClick={() => setUnit(u)}
                 className={`px-5 py-2.5 text-[11px] font-bold tracking-[0.18em] uppercase cursor-pointer transition-colors ${
                   unit === u
-                    ? "bg-[#0A0A0A] text-white"
-                    : "bg-transparent text-neutral-700 hover:bg-black/5"
+                    ? "bg-[#1A1815] text-[#FAF8F4]"
+                    : "bg-transparent text-[#5C564E] hover:bg-[#E9E4DA]"
                 }`}
               >
                 {u}
@@ -71,7 +71,7 @@ export default function SizeGuidePage() {
 
       <section className="max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12">
         {/* Hand-drawn Tailor's Pattern Diagram */}
-        <div className="lg:col-span-4 rounded-2xl bg-[#EBEAE8] border border-black/[0.08] p-7 flex flex-col justify-between">
+        <div className="lg:col-span-4 rounded-2xl bg-[#F4F1EA] border border-[#D7D0C4] p-7 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between">
               <span className="font-mono-tech text-[10px] tracking-[0.2em] uppercase text-neutral-500">
@@ -121,9 +121,9 @@ export default function SizeGuidePage() {
             <h2 className="font-display font-bold text-sm tracking-[0.18em] uppercase mb-4">
               OUTERWEAR & LAYERS ({unit})
             </h2>
-            <div className="overflow-x-auto rounded-xl border border-black/15">
+            <div className="overflow-x-auto rounded-xl border border-[#D7D0C4]">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#EBEAE8] border-b border-black/15 font-mono-tech text-[10px] tracking-[0.16em] uppercase">
+                <thead className="bg-[#F4F1EA] border-b border-[#D7D0C4] font-mono-tech text-[10px] tracking-[0.16em] uppercase">
                   <tr>
                     <th className="py-3.5 px-4">SIZE</th>
                     <th className="py-3.5 px-4">CHEST (B)</th>
@@ -151,9 +151,9 @@ export default function SizeGuidePage() {
             <h2 className="font-display font-bold text-sm tracking-[0.18em] uppercase mb-4">
               BOTTOMS & TROUSERS ({unit})
             </h2>
-            <div className="overflow-x-auto rounded-xl border border-black/15">
+            <div className="overflow-x-auto rounded-xl border border-[#D7D0C4]">
               <table className="w-full text-left text-xs">
-                <thead className="bg-[#EBEAE8] border-b border-black/15 font-mono-tech text-[10px] tracking-[0.16em] uppercase">
+                <thead className="bg-[#F4F1EA] border-b border-[#D7D0C4] font-mono-tech text-[10px] tracking-[0.16em] uppercase">
                   <tr>
                     <th className="py-3.5 px-4">SIZE</th>
                     <th className="py-3.5 px-4">WAIST</th>
@@ -180,7 +180,7 @@ export default function SizeGuidePage() {
           <div className="pt-2">
             <Link
               href="/shop"
-              className="inline-block rounded-lg bg-[#0A0A0A] text-white text-[11px] font-semibold tracking-[0.2em] uppercase px-7 py-3.5 hover:bg-neutral-800 hover:-translate-y-0.5 transition-all duration-400"
+              className="inline-block rounded-lg bg-[#1A1815] text-[#FAF8F4] text-[11px] font-semibold tracking-[0.2em] uppercase px-7 py-3.5 hover:bg-[#2C2823] hover:-translate-y-0.5 transition-all duration-400"
             >
               RETURN TO ARCHIVE
             </Link>

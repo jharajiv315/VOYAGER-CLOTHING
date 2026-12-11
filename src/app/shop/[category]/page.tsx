@@ -4,6 +4,7 @@ import { ShopCatalogClient } from "@/components/ShopCatalogClient";
 const VALID_CATEGORIES = [
   "men",
   "women",
+  "shirts",
   "outerwear",
   "layers",
   "bottoms",

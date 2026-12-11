@@ -10,11 +10,14 @@ import {
   ReactNode,
 } from "react";
 import { MotionConfig } from "framer-motion";
-import { Product } from "@/data/catalog";
+import { Product, getPriceForSize } from "@/data/catalog";
 
 export interface CartItem {
   product: Product;
   size: string;
+  colorName: string;
+  colorImage: string;
+  unitPrice: number;
   quantity: number;
 }
 
@@ -27,9 +30,21 @@ interface StoreContextValue {
   setCartOpen: (open: boolean) => void;
   setWishlistOpen: (open: boolean) => void;
   setSearchOpen: (open: boolean) => void;
-  addToCart: (product: Product, size: string, quantity?: number) => void;
-  removeFromCart: (productId: string, size: string) => void;
-  updateQuantity: (productId: string, size: string, delta: number) => void;
+  addToCart: (
+    product: Product,
+    size: string,
+    quantity?: number,
+    colorName?: string,
+    colorImage?: string,
+    unitPrice?: number
+  ) => void;
+  removeFromCart: (productId: string, size: string, colorName?: string) => void;
+  updateQuantity: (
+    productId: string,
+    size: string,
+    delta: number,
+    colorName?: string
+  ) => void;
   clearCart: () => void;
   toggleWishlist: (productId: string) => void;
   isWishlisted: (productId: string) => boolean;
@@ -49,7 +64,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     try {
-      const savedCart = localStorage.getItem("voyager_cart_v1");
+      const savedCart = localStorage.getItem("voyager_cart_v3");
       const savedWish = localStorage.getItem("voyager_wishlist_v1");
       if (savedCart) setCart(JSON.parse(savedCart));
       if (savedWish) setWishlist(JSON.parse(savedWish));
@@ -62,7 +77,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!hydrated) return;
     try {
-      localStorage.setItem("voyager_cart_v1", JSON.stringify(cart));
+      localStorage.setItem("voyager_cart_v3", JSON.stringify(cart));
       localStorage.setItem("voyager_wishlist_v1", JSON.stringify(wishlist));
     } catch {
       // Ignore storage failures
@@ -70,10 +85,24 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   }, [cart, wishlist, hydrated]);
 
   const addToCart = useCallback(
-    (product: Product, size: string, quantity = 1) => {
+    (
+      product: Product,
+      size: string,
+      quantity = 1,
+      colorName?: string,
+      colorImage?: string,
+      unitPrice?: number
+    ) => {
+      const resolvedColor = colorName || product.color;
+      const resolvedImage = colorImage || product.image;
+      const resolvedPrice = unitPrice ?? getPriceForSize(product.price, size);
+
       setCart((prev) => {
         const idx = prev.findIndex(
-          (item) => item.product.id === product.id && item.size === size
+          (item) =>
+            item.product.id === product.id &&
+            item.size === size &&
+            item.colorName === resolvedColor
         );
         if (idx > -1) {
           const updated = [...prev];
@@ -83,27 +112,49 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           };
           return updated;
         }
-        return [...prev, { product, size, quantity }];
+        return [
+          ...prev,
+          {
+            product,
+            size,
+            colorName: resolvedColor,
+            colorImage: resolvedImage,
+            unitPrice: resolvedPrice,
+            quantity,
+          },
+        ];
       });
       setCartOpen(true);
     },
     []
   );
 
-  const removeFromCart = useCallback((productId: string, size: string) => {
-    setCart((prev) =>
-      prev.filter(
-        (item) => !(item.product.id === productId && item.size === size)
-      )
-    );
-  }, []);
+  const removeFromCart = useCallback(
+    (productId: string, size: string, colorName?: string) => {
+      setCart((prev) =>
+        prev.filter(
+          (item) =>
+            !(
+              item.product.id === productId &&
+              item.size === size &&
+              (!colorName || item.colorName === colorName)
+            )
+        )
+      );
+    },
+    []
+  );
 
   const updateQuantity = useCallback(
-    (productId: string, size: string, delta: number) => {
+    (productId: string, size: string, delta: number, colorName?: string) => {
       setCart((prev) =>
         prev
           .map((item) => {
-            if (item.product.id === productId && item.size === size) {
+            if (
+              item.product.id === productId &&
+              item.size === size &&
+              (!colorName || item.colorName === colorName)
+            ) {
               const nextQty = item.quantity + delta;
               return nextQty > 0 ? { ...item, quantity: nextQty } : null;
             }
@@ -136,7 +187,12 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   );
 
   const cartSubtotal = useMemo(
-    () => cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0),
+    () =>
+      cart.reduce(
+        (acc, item) =>
+          acc + (item.unitPrice ?? item.product.price) * item.quantity,
+        0
+      ),
     [cart]
   );
 

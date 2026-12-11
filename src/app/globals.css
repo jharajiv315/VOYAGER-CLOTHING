@@ -4,12 +4,14 @@
   --font-display: "Archivo", system-ui, -apple-system, sans-serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --voyager-canvas: #ebeae8;
-  --voyager-studio: #e3e2e0;
-  --voyager-paper: #f5f5f3;
-  --voyager-ink: #0a0a0a;
-  --voyager-muted: #595957;
-  --voyager-hairline: #cfcecc;
+  --voyager-canvas: #f4f1ea;
+  --voyager-studio: #e9e4da;
+  --voyager-paper: #faf8f4;
+  --voyager-ink: #1f1d1a;
+  --voyager-obsidian: #1a1815;
+  --voyager-muted: #666057;
+  --voyager-hairline: #d7d0c4;
+  --voyager-accent: #8a7256;
 }
 
 @layer base {
@@ -30,13 +32,13 @@
   }
 
   :focus-visible {
-    outline: 1.5px solid #0a0a0a;
+    outline: 1.5px solid #5c5347;
     outline-offset: 2px;
   }
 
   ::selection {
-    background-color: #0a0a0a;
-    color: #f5f5f3;
+    background-color: #1f1d1a;
+    color: #faf8f4;
   }
 }
 
@@ -48,9 +50,9 @@
   font-family: var(--font-mono);
 }
 
-/* Subtle paper grain overlay that feels like 35mm lookbook print, zero glare */
+/* Subtle warm linen paper grain overlay */
 .atelier-grain {
-  background-image: radial-gradient(rgba(10, 10, 10, 0.045) 0.5px, transparent 0.5px);
+  background-image: radial-gradient(rgba(31, 29, 26, 0.038) 0.5px, transparent 0.5px);
   background-size: 4px 4px;
 }
 
